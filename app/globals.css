@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+:root {
+  --bg:             #fafafa;
+  --surface:        #ed0707;
+  --card:           #ffffff;
+  --text:           #716ad9;
+  --text-secondary: #6b6b6b;
+  --text-dim:       #414141;
+  --accent:         #002fa7;   /* International Klein Blue */
+  --accent-light:   rgba(0, 47, 167, 0.07);
+  --border:         rgba(0, 0, 0, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ── Cursor ── */
+*,
+*::before,
+*::after {
+  cursor: none !important;
+}
+
+/* ── Base ── */
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar        { width: 3px; }
+::-webkit-scrollbar-track  { background: var(--bg); }
+::-webkit-scrollbar-thumb  { background: #d0d0d0; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ── Section anchor offset ── */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* ── Page content above particles ── */
+main, nav, footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Selection ── */
+::selection {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+/* ── Game section animations ── */
+@keyframes pulse-ring {
+  0%   { transform: translate(-50%, -50%) scale(1);    opacity: 0.55; }
+  100% { transform: translate(-50%, -50%) scale(1.7);  opacity: 0; }
+}
+
+@keyframes game-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.game-fade-in { animation: game-fade-in 0.7s cubic-bezier(.16,1,.3,1) forwards; }
+
+@keyframes scrollDownLine {
+  0% { transform: translateY(-100%); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+@keyframes slowSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes rippleOut {
+  0% { width: 0px; height: 0px; opacity: 1; border-width: 4px; }
+  100% { width: 300px; height: 300px; opacity: 0; border-width: 1px; }
+}
+
+@keyframes scrollDownLine {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes scrollMove {
+  0% { transform: translateY(-100%); }
+  50% { transform: translateY(0%); }
+  100% { transform: translateY(100%); }
+}
+
+/* 在 globals.css 中添加 */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+body::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+/* 添加到你的 <style> 标签内 */
+
+@keyframes scrollLineBold {
+  0% {
+    transform: translateY(-100%) scaleY(0.4); /* 初始极短 */
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(0%) scaleY(1.2); /* 中间最长，产生冲刺感 */
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(100%) scaleY(0.4); /* 结束极短 */
+    opacity: 0;
+  }
+}
+
+.animate-scrollLineBold {
+  /* 🚀 ✅ 关键修改：更自然的阻尼曲线 (0.65, 0, 0.35, 1) */
+  /* 3s 的时长配合此曲线，能模拟出较重的液体（如水银或粘稠果冻）缓缓流动的状态 */
+  animation: scrollLineBold 3s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* 柔和的呼吸效果，给文字加一点微弱的生命感 */
+@keyframes pulseSlow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
+.animate-pulseSlow {
+  animation: pulseSlow 5s ease-in-out infinite;
+}

@@ -1,0 +1,8 @@
+/* ColorBends.css */
+.color-bends-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: block; /* 确保它是块级元素 */
+}

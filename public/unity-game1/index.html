@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Unity WebGL Player | market</title>
+    <style>
+      /* 强制让 body 和 html 占据全屏，不留缝隙 */
+      html, body { width: 100%; height: 100%; overflow: hidden; margin: 0; padding: 0; }
+      /* 强制画布撑满整个浏览器视口 */
+      #unity-canvas { width: 100vw !important; height: 100vh !important; background: #231F20; }
+    </style>
+  </head>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    
+    <script src="Build/market 1.loader.js"></script>
+    <script>
+      var canvas = document.querySelector("#unity-canvas");
+
+      // 无论移动端还是 PC 端，都强制全屏逻辑
+      var meta = document.createElement('meta');
+      meta.name = 'viewport';
+      meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
+      document.getElementsByTagName('head')[0].appendChild(meta);
+
+      createUnityInstance(canvas, {
+        dataUrl: "Build/market 1.data",
+        frameworkUrl: "Build/market 1.framework.js",
+        codeUrl: "Build/market 1.wasm",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "DefaultCompany",
+        productName: "market",
+        productVersion: "0.1",
+        // 关键设置：让 Unity 渲染分辨率自动适配画布大小
+        matchWebGLToCanvasSize: true, 
+        devicePixelRatio: window.devicePixelRatio || 1,
+      });
+    </script>
+  </body>
+</html>

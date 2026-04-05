@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Unity WebGL Player | Run Endless</title>
+    <style>
+      /* 强制消除所有边距，让背景铺满 */
+      html, body { width: 100%; height: 100%; overflow: hidden; margin: 0; padding: 0; background: #000; }
+      /* 核心：让 Canvas 暴力占满整个屏幕 */
+      #unity-canvas { width: 100vw !important; height: 100vh !important; display: block; }
+    </style>
+  </head>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    
+    <script src="Build/run endless.loader.js"></script>
+    <script>
+      var canvas = document.querySelector("#unity-canvas");
+
+      // 强制设置 viewport 适配
+      var meta = document.createElement('meta');
+      meta.name = 'viewport';
+      meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
+      document.getElementsByTagName('head')[0].appendChild(meta);
+
+      createUnityInstance(canvas, {
+        dataUrl: "Build/run endless.data",
+        frameworkUrl: "Build/run endless.framework.js",
+        codeUrl: "Build/run endless.wasm",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "DefaultCompany",
+        productName: "Run Endless",
+        productVersion: "0.1",
+        // 关键：让游戏渲染分辨率跟随画布大小
+        matchWebGLToCanvasSize: true, 
+        devicePixelRatio: window.devicePixelRatio || 1,
+      });
+    </script>
+  </body>
+</html>
